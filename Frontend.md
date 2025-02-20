@@ -156,6 +156,8 @@ export default defineConfig({
 })
 ```
 
+</details>
+
 ### [Kong Gateway]
 
 Name: gw-config.yaml
