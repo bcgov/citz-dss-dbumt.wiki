@@ -10,6 +10,7 @@
 | [TypeScript] | Strongly types programming language that builds on JavaScript |
 | [ESLint] | Statically analyze code to find and fix problems |
 | [Prettier] | Opinionated code formatter. Sets formatting standards. |
+| [Kong Gateway] | Gateway tool for monitoring and controlling access |
 
 ## Directory
 
@@ -17,6 +18,7 @@
 frontend
 ├── README.md          # Overview of frontend use and content
 ├── eslint.config.js   # Configuration file for eslint
+├── gw-config.yaml     # Configuration file for Kong Gateway
 ├── index.html         # Main component for the frontend application
 ├── package.json       # Node package management, scripts, frontend application information
 ├── prettierrc.cjs     # Configuration file for prettier
@@ -40,7 +42,7 @@ Set configuration options for ESLint. Can add "built-in rules, how you want them
 
 <details>
 
-<summary> DBUMT ESLint config </summary>
+<summary> DBUMT frontend ESLint config </summary>
 
 ```
 export default tseslint.config(
@@ -73,7 +75,7 @@ Use a common style guide to stop all the debates over styles. While using an uns
 
 <details>
 
-<summary> DBUMT Prettier config </summary>
+<summary> DBUMT frontend Prettier config </summary>
 
 ```
 module.exports = {
@@ -97,7 +99,7 @@ Adds typing to JavaScript projects. TypeScript files get converted to JavaScript
 
 <details>
 
-<summary> DBUMT TypeScript config </summary>
+<summary> DBUMT frontend TypeScript config </summary>
 
 ```
 {
@@ -154,6 +156,50 @@ export default defineConfig({
 })
 ```
 
+### [Kong Gateway]
+
+Name: gw-config.yaml
+
+Service provided by DSS APS team. This implementation of [Kong] is broken into two services the API Services Portal (administer and manage your APIs) and the API Directory (a place to share your APIs to other government developers). This service can be used to simplify reverse proxy, SSL certificate management, SSO, monitoring, analytics, and more. 
+
+<details>
+
+<summary> DBUMT Kong Gateway frontend config </summary>
+
+```
+kind: GatewayService    # service configuration
+name: <service name>
+tags: [ns.<service ID>]
+url: <forward client request to this URL>
+protocol: <network protocol>
+routes:
+  - name: <name of route>
+    tags: [ns.<service ID>]
+    hosts:
+      - <route that exposes the GatewayService at the new endpoint>
+---
+kind: DraftDataset     # provide metadata about the service for the API Directory
+name: <name of dataset>
+title: <gateway name>
+organization: <ministry name>
+organizationUnit: <branch>
+notes: <Created by template configuration>
+tags: [<tag names>]
+license_title: <unsure>
+security_class: <who can access>
+record_publish_date: <gateway creation date>
+---
+kind: Product  # manage consumer access
+name: <gateway name> API
+dataset: <connect to dataset created above>
+environments:
+  - name: <environment name>
+    active: <bool>
+    approval: <bool>
+    flow: <access control>
+    services: [<name of gateway service>]
+```
+
 </details>
 
 <!-- Link References -->
@@ -164,3 +210,5 @@ export default defineConfig({
 [TypeScript]: https://www.typescriptlang.org/
 [ESLint]: https://eslint.org/
 [Prettier]: https://prettier.io/
+[Kong]: https://konghq.com/
+[Kong Gateway]: https://mvp.developer.gov.bc.ca/docs/default/component/aps-infra-platform-docs/
