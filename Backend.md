@@ -4,12 +4,12 @@
 
 | Name | Description/ Notes |
 | ---- | ------------------ |
-| [JavaScript] | Programming language. Object-oriented, lightweight, interpreted, dynamic. |
-| [Node] |  |
-| [Express] |  |
-| [TypeScript] | Strongly types programming language that builds on JavaScript |
-| [ESLint] | Statically analyze code to find and fix problems |
-| [Prettier] | Opinionated code formatter. Sets formatting standards. |
+| [JavaScript] | Programming language. Object-oriented, lightweight, interpreted, dynamic.                 |
+| [Node.js]    | JavaScript runtime environment. Create servers, web apps, command line tools and scripts. |
+| [Express]    | Minimalist web framework for Node.js.                                                     |
+| [TypeScript] | Strongly types programming language that builds on JavaScript                             |
+| [ESLint]     | Statically analyze code to find and fix problems                                          |
+| [Prettier]   | Opinionated code formatter. Sets formatting standards.                                    |
 
 ## Directory
 
@@ -22,6 +22,8 @@ backend
 │   ├── express.ts         // Set up Express server
 │   ├── index.ts           // Main component for backend
 │   └── ...                // Other service files and folders to come...
+├── .prettier.cjs          // Prettier configuration file
+├── .prettierignore.       // List of files to ignore when running Prettier
 └── tsconfig.json          // TypeScript configuration file
 ```
 
@@ -46,8 +48,8 @@ export default tseslint.config(                             // export config
     rules: {                                                // Define your ESLint rules
       'no-extra-boolean-cast': <str>,                       // Disallow unnecessary boolean casts
       'no-unsafe-optional-chaining': <str>,                 // Disallow the use of optional chaining (where undefined is not allowed)
-      'no-prototype-builtins': <str>,                       // Disallow calling some Object.protptype methods directly on objects
-      // 'no-console': <str>,                               // Disallow output to console
+      'no-prototype-builtins': <str>,                       // Disallow calling some Object.prototype methods directly on objects
+      // 'no-console': <str>,                               // Disallow output to console. NOTE - currently turned off. Will turn on when logging is set up
       '@typescript-eslint/ban-ts-comment': <str>,           // Disallow directive comments (supported by TypeScript)
       '@typescript-eslint/no-inferrable-types': <str>,      // Disallow inferring types
       '@typescript-eslint/no-empty-function': <str>,        // Disallow functions to be empty
@@ -64,13 +66,13 @@ export default tseslint.config(                             // export config
 
 ### [Prettier]
 
-Name: `prettierrc.cjs`
+Name: `.prettier.cjs`
 
 Use a common style guide to stop all the debates over styles. While using an unstructured framework like React it is important to keep standards while developing to avoid an unruly codebase. See more information on prettier configuration options on their documentation page [Configuration](https://prettier.io/docs/configuration)
 
 <details>
 
-<summary> DBUMT Prettier config </summary>
+<summary> DBUMT backend Prettier config </summary>
 
 ```
 module.exports = {
@@ -81,12 +83,13 @@ module.exports = {
   tabWidth: <int>,                 // Number of spaces per indentation-level
   endOfLine: <str>,                // Set EOL standard between all systems
   arrowParens: <str>,              // Include parentheses around a sole arrow function parameter
+  bracketSpacing:<bool>,           // Print spaces between brackets in object literals
 };
 ```
 
 </details>
 
-### TypeScript
+### [TypeScript]
 
 Name: tsconfig.json
 
@@ -94,61 +97,40 @@ Adds typing to JavaScript projects. TypeScript files get converted to JavaScript
 
 <details>
 
-<summary> DBUMT TypeScript config </summary>
+<summary> DBUMT backend TypeScript config </summary>
 
 ```
 {
-  "compilerOptions": {                      // Set how TypeScript should work in the project
-    //                                      -- TYPE CHECKING --
-    "strict":<bool>,                        // Set parsing mode and Strict options mode
-    "noFallthroughCasesInSwitch": <bool>,   // Toggle errors on any switch cases (non-empty cases need to include break, return, or throw)
-    "noUnusedLocals": <bool>,               // Toggle errors on unused local variables
-    "noUnusedParameters": <bool>,           // Toggle errors on unused parameters
-    //                                      -- MODULES --
-    "allowImportingTsExtensions": <bool>,   // Toggle if files can import each other with TypeScript extensions (.ts, .mts, or .tsx)
-    "module": <str>,                        // Set the module system for the program. 
-    "moduleResolution": <str>,              // Set the module resolution strategy, should match the Node level
-    "resolveJsonModule": <bool>,            // Allow importing modules with .json extension
-    "paths": { ... },                       // Entries to re-map imports to lookup locations (relative to baseUrl if set or this config file)
-    //                                      -- EMIT --
-    "noEmit": <bool>,                       // Do not emit compiler output files like JavaScript source code
-    //                                      -- INTEROP CONSTRAINTS --
-    "esModuleInterop": <bool>,              // Set to true to fix import namespace object vs. module errors
-    "isolatedModules": <bool>,              // Toggle warnings for single-file transpilation incorrect interpreting 
-    "allowSyntheticDefaultImports": <bool>, // Allows imports on modules without default export specified
-    //                                      -- LANGUAGE & ENVIRONMENT --
-    "jsx": <str>,                           // Control how JSX constructs are emitted
-    "lib": [ ... ],                         // List of library files to override TypeScript included defaults (defaults set by target)
-    "moduleDetection": <str>,               // How Typescript determines if a file is a script or module
-    "target": <str>,                        // Change what level of JavaScript features are downleveled or left intact (ES level)
-    "useDefineForClassFields": <bool>,      // Toggle upcoming ECMA runtime behaviour
-    //                                      -- PROJECTS --
-    "tsBuildInfoFile": "<str>,              // Specify a file for incremental compilation information
-    // "composite": <bool>,                 // Toggle enforcements on certain constraints to check if a project has been built yet
-    //                                      -- COMPLETENESS --
-    "skipLibCheck": <bool>,                 // Skip type checking of declaration files. Saves time during compilation
+  "compilerOptions": {
+    //                                           -- TYPE CHECKING --
+    "strict": <bool>,                            // Parse mode. Affects all Strict options
+    "noImplicitAny": <bool>,                     // Toggle errors when a variable's type can not be inferred
+    "exactOptionalPropertyTypes": <bool>,        // Toggle optional properties to be defined as "undefined" without error
+    //                                           -- MODULES --
+    "baseUrl": <str>,                            // Set base directory to resolve bare specifier module names
+    "module": <str>,                             // Set module system for the program
+    "resolveJsonModule": <bool>,                 // Toggle allowing import modules with .json extension
+    "moduleResolution": <str>,                   // Set module resolution strategy, support for ECMAScript imports and CommonJS require
+    "paths": { ... },                            // Import lookup location relative to baseUrl (if included)
+    //                                           -- EMIT --
+    "outDir": <str>,                             // Set where files created by `tsc` command will be stored
+    "sourceMap": <bool>,                         // Toggle source map files to be generated (debuggers can see original TypeScript file)
+    "removeComments": <bool>,                    // Strips all comments when converting to JS
+    //                                           -- INTEROP CONSTRAINTS --
+    // "allowSyntheticDefaultImports": <bool>,   // Toggles allowing imports from modules without explicitly specified default export
+    "esModuleInterop": <bool>,                   // Set how to convert commonJS modules into ES6 modules. (Need `require()` or not)
+    "forceConsistentCasingInFileNames": <bool>,  // Standardizes case-sensitivity between systems
+    //                                           -- LANGUAGE AND ENVIRONMENT --
+    "emitDecoratorMetadata": <bool>,             // Toggle support for emitting type metadata
+    "experimentalDecorators": <bool>,            // Toggle decorator support with TypeScript
+    "target": <str>                              // Set what JS features to be downgraded
+    //                                           -- COMPLETENESS --
+    // "skipLibCheck": <bool>,                   // Skip type checking of declaration files (unsure if required)
   },
-  "include": [ ... ]                        // File names and patterns to include in the program
+  "include": [ ... ],                            // Patterns to include in the program
+  "exclude": [ ... ]                             // Patterns to skip when resolving `include`
 }
 
-```
-
-</details>
-
-### [Vite]
-
-Name: vite.config.ts
-
-Consists of 2 major parts a dev server and a build command. The dev server has enhanced features such as hot module replacement. The build command bundles code with rollup and is pre-configures for optimized static assets for production. The Vite config file is resolved when attempting to run `vite` commands from the command line. See [Configuring Vite](https://vite.dev/config/) for more information.
-
-<details>
-
-<summary> DBUMT Vite config </summary>
-
-```
-export default defineConfig({
-  plugins: [ ... ],            // List of (Rollup compatible) plugins to use. 
-})
 ```
 
 </details>
@@ -156,8 +138,7 @@ export default defineConfig({
 <!-- Link References -->
 [JavaScript]: https://developer.mozilla.org/en-US/docs/Web/JavaScript
 [Node.js]: https://nodejs.org/en
-[React]: https://react.dev/
-[Vite]: https://vite.dev/
+[Express]: https://expressjs.com/
 [TypeScript]: https://www.typescriptlang.org/
 [ESLint]: https://eslint.org/
 [Prettier]: https://prettier.io/
