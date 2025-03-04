@@ -9,7 +9,7 @@ DBUMT uses configuration files for the following services:
 * [Vite] - file: 'vite.config.ts'
 * [Kong Gateway] (APS team implementation of [Kong]) - file: `gw-config.yaml`
 
-See information for more details. 
+See links above for documentation provided by the individual services. More specific information can be found below. 
 
 ## [ESLint]
 
@@ -70,7 +70,7 @@ module.exports = {
 
 </details>
 
-## TypeScript
+## [TypeScript]
 
 Used with the frontend and backend builds. Adds typing to JavaScript projects. TypeScript files get converted to JavaScript allowing it to be run on any browser. See more information on TypeScript configuration on [Compiler Options](https://www.typescriptlang.org/tsconfig/) page.
 
